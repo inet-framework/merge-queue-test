@@ -21,3 +21,5 @@ jobs:
           [ "$lines" -le 3 ]
           # two pull requests that add d.txt and e.txt pass alone and fail together, without a conflict
           ! { [ -f d.txt ] && [ -f e.txt ]; }
+          # a check that fails only on the pull request: can such a pull request enter the queue?
+          ! { [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -f pr-fail.txt ]; }
