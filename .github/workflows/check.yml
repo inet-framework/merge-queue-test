@@ -19,3 +19,5 @@ jobs:
           echo "value.txt has $lines lines"
           # two pull requests that add one line each pass alone and fail together
           [ "$lines" -le 3 ]
+          # two pull requests that add d.txt and e.txt pass alone and fail together, without a conflict
+          ! { [ -f d.txt ] && [ -f e.txt ]; }
