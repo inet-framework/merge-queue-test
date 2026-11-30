@@ -1,0 +1,21 @@
+name: "Check"
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+jobs:
+  test:
+    name: Test result
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 10
+      - name: Check value.txt
+        run: |
+          echo "event: $GITHUB_EVENT_NAME, ref: $GITHUB_REF, sha: $GITHUB_SHA"
+          git log --format='%h %s | %(trailers:key=Change,valueonly)' -6
+          lines=$(wc -l < value.txt)
+          echo "value.txt has $lines lines"
+          # two pull requests that add one line each pass alone and fail together
+          [ "$lines" -le 3 ]
